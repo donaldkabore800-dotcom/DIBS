@@ -1,0 +1,36 @@
+<section class="contact-page">
+  <img class="tech-background-image contact-tech-image" src="/images/maintenance%20informatique.jpg" alt="" aria-hidden="true" />
+  <div class="page-shell contact-layout">
+    <div class="contact-copy">
+      <img class="contact-logo" src="/images/Logo-transparent.png" alt="Donald Informatique Business Services" />
+      <p class="eyebrow">Contact</p>
+      <h1>Racontez-nous<br /><em>votre projet.</em></h1>
+      <p>Une question, une idée ou un besoin précis ? Envoyez-nous quelques lignes. Notre équipe vous répondra dès que possible.</p>
+      <div class="contact-aside"><p>Chaque grande réalisation commence par une conversation.</p></div>
+    </div>
+    <form class="contact-form" #contactForm="ngForm" (ngSubmit)="submit(contactForm)" novalidate>
+      <h2>Écrivez-nous</h2>
+      <label>Nom complet
+        <input name="nom_expediteur" ngModel required maxlength="150" autocomplete="name" />
+      </label>
+      <div class="field-row">
+        <label>Email
+          <input type="email" name="email" ngModel required maxlength="150" email autocomplete="email" />
+        </label>
+        <label>Téléphone <span class="optional">(facultatif)</span>
+          <input type="tel" name="telephone" ngModel maxlength="30" autocomplete="tel" />
+        </label>
+      </div>
+      <label>Sujet
+        <input name="sujet" ngModel required maxlength="200" />
+      </label>
+      <label>Votre message
+        <textarea name="contenu" ngModel required maxlength="10000" rows="5"></textarea>
+      </label>
+      @if (success) { <p class="status-message" role="status">{{ success }}</p> }
+      @if (error) { <p class="error-message" role="alert">{{ error }}</p> }
+      <button class="button" type="submit" [disabled]="sending">{{ sending ? 'Envoi en cours…' : 'Envoyer le message' }}</button>
+      <small>Les champs marqués sont nécessaires pour traiter votre demande.</small>
+    </form>
+  </div>
+</section>

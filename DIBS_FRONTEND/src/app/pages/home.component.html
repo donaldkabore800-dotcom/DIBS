@@ -1,0 +1,251 @@
+<div class="home-page">
+<section class="hero">
+  <img class="hero-background-image" src="/images/INFORMATIQUE%20VISUEL.jpg" alt="" aria-hidden="true" fetchpriority="high" />
+  <div class="page-shell hero-inner">
+    <div class="hero-copy">
+      <p class="hero-location-pill">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M19 10.2c0 5-7 11-7 11s-7-6-7-11a7 7 0 1 1 14 0Z" />
+          <circle cx="12" cy="10" r="2.2" />
+        </svg>
+        À BILBALGO, près de chez vous
+      </p>
+      <h1>Vos ambitions méritent <em>mieux qu’une idée.</em></h1>
+      <p class="hero-lead">
+        DIBS transforme vos projets en expériences numériques et visuelles utiles,
+        élégantes et pensées pour durer.
+      </p>
+      <div class="hero-actions">
+        <a class="button" routerLink="/catalogue">Découvrir nos services</a>
+        <a
+          class="hero-contact-button"
+          [href]="contactWhatsappLink()"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Contacter DIBS sur WhatsApp"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.2 11.6a8.2 8.2 0 0 1-12.1 7.2L3.8 20l1.2-4.1a8.2 8.2 0 1 1 15.2-4.3Z" />
+            <path d="M8.1 7.4c-.4 0-.8.5-.9.9-.3 1 .3 2.2 1.4 3.5 1.2 1.5 2.7 2.7 4.3 3.3 1 .4 1.7.3 2.2-.3l.7-.8-2.4-1.3-.9.9c-1.2-.5-2.2-1.4-2.8-2.5l.8-.9-1.3-2.4-.8-.4Z" />
+          </svg>
+          <span>Contacter sur WhatsApp</span>
+        </a>
+      </div>
+      <div class="hero-highlights" aria-label="Nos domaines d’expertise">
+        <span><i aria-hidden="true">✓</i> Sites web</span>
+        <span><i aria-hidden="true">✓</i> Identité visuelle</span>
+        <span><i aria-hidden="true">✓</i> Assistance informatique</span>
+      </div>
+    </div>
+    <div class="hero-side">
+      <div class="hero-location-card">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M19 10.2c0 5-7 11-7 11s-7-6-7-11a7 7 0 1 1 14 0Z" />
+          <circle cx="12" cy="10" r="2.2" />
+        </svg>
+        <span><small>Nous sommes à</small><strong>BILBALGO</strong><small>Près du lycée Marien N’Guabi</small></span>
+      </div>
+      <article class="hero-feature-card">
+        <img src="/images/maintenance%20informatique.jpg" alt="" aria-hidden="true" />
+        <div>
+          <span>À découvrir</span>
+          <strong>Nos services informatiques</strong>
+          <a routerLink="/catalogue">Voir toutes nos expertises</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="intro-strip">
+  <div class="page-shell intro-inner">
+    <p>Le bon partenaire pour faire avancer<br /><strong>ce qui compte vraiment.</strong></p>
+    <div class="intro-stat"><strong>01</strong><span>Une équipe à l’écoute</span></div>
+    <div class="intro-stat"><strong>02</strong><span>Des solutions sur mesure</span></div>
+    <div class="intro-stat"><strong>03</strong><span>Un résultat qui vous ressemble</span></div>
+  </div>
+</section>
+
+@if (serviceGallery.length) {
+  <section class="service-showcase" aria-labelledby="service-showcase-title">
+    <div class="page-shell">
+      <div class="service-showcase-heading">
+        <div>
+          <p class="eyebrow">Nos services en images</p>
+          <h2 id="service-showcase-title">Des idées qui prennent forme.</h2>
+        </div>
+        <button
+          class="service-gallery-toggle"
+          type="button"
+          [attr.aria-label]="galleryPaused ? 'Reprendre le défilement des images' : 'Mettre en pause le défilement des images'"
+          (click)="galleryPaused = !galleryPaused">
+          {{ galleryPaused ? 'Reprendre' : 'Mettre en pause' }}
+        </button>
+      </div>
+      <div class="service-gallery" [class.is-paused]="galleryPaused" role="region" aria-label="Galerie des services" tabindex="0">
+        <div class="service-gallery-track">
+          <div class="service-gallery-set" role="list">
+            @for (service of serviceGallery; track service.id) {
+              <article class="service-gallery-card" role="listitem">
+                <img [src]="service.image" alt="" loading="lazy" />
+                <span>{{ service.name }}</span>
+              </article>
+            }
+          </div>
+          <div class="service-gallery-set" aria-hidden="true">
+            @for (service of serviceGallery; track service.id) {
+              <article class="service-gallery-card">
+                <img [src]="service.image" alt="" loading="lazy" />
+                <span>{{ service.name }}</span>
+              </article>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+}
+
+<section class="section-block">
+  <div class="page-shell">
+    <div class="section-heading heading-row">
+      <div>
+        <p class="eyebrow">Nos expertises</p>
+        <h2>Des services faits pour<br />vos prochains défis.</h2>
+      </div>
+      <a class="text-link" routerLink="/catalogue">Tous nos services</a>
+    </div>
+
+    @if (loading) {
+      <div class="loading-state">Chargement des services…</div>
+    } @else if (error) {
+      <p class="error-message">{{ error }}</p>
+    } @else {
+      <div class="service-grid">
+        @for (service of services; track service.id_service; let index = $index) {
+          <article class="service-card">
+            <div class="service-card-visual">
+              <span class="service-card-number">0{{ index + 1 }}</span>
+              @if (imageFor(service); as serviceImage) {
+                <img class="service-card-image" [src]="serviceImage" [alt]="service.nom" loading="lazy" />
+              } @else {
+                <div class="service-symbol" aria-hidden="true">{{ index === 0 ? '✳' : index === 1 ? '⌘' : '◈' }}</div>
+              }
+            </div>
+            <div class="service-card-body">
+              <h3>{{ service.nom }}</h3>
+              <p>{{ service.description || 'Une solution pensée pour les besoins de votre activité.' }}</p>
+              <div class="service-card-meta">
+                @if (service.tarifs?.length) {
+                  <span class="starting-price">À partir de {{ service.tarifs?.[0]?.prix | currency:service.tarifs?.[0]?.devise:'symbol':'1.0-0':'fr-FR' }}</span>
+                }
+                <a class="service-card-action" [href]="whatsappLink(service.nom)" target="_blank" rel="noopener noreferrer"
+                  [attr.aria-label]="'Contacter DIBS sur WhatsApp pour le service ' + service.nom">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20.2 11.6a8.2 8.2 0 0 1-12.1 7.2L3.8 20l1.2-4.1a8.2 8.2 0 1 1 15.2-4.3Z" />
+                    <path d="M8.1 7.4c-.4 0-.8.5-.9.9-.3 1 .3 2.2 1.4 3.5 1.2 1.5 2.7 2.7 4.3 3.3 1 .4 1.7.3 2.2-.3l.7-.8-2.4-1.3-.9.9c-1.2-.5-2.2-1.4-2.8-2.5l.8-.9-1.3-2.4-.8-.4Z" />
+                  </svg>
+                  <span>WhatsApp</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        } @empty {
+          <div class="empty-state">Nos services seront bientôt disponibles.</div>
+        }
+      </div>
+    }
+  </div>
+</section>
+
+<section class="dibs-promo" aria-labelledby="dibs-promo-title">
+  <div class="page-shell dibs-promo-layout">
+    <div class="dibs-promo-visual">
+      <img
+        src="/images/d%C3%A9veloppement%20d'application%20web.avif"
+        alt="Visuel de conception d’une application web"
+        loading="lazy"
+      />
+      <span class="dibs-promo-made-for">✦ Pensé pour vos projets</span>
+      <span class="dibs-promo-location">BILBALGO · DIBS</span>
+    </div>
+
+    <div class="dibs-promo-copy">
+      <p class="eyebrow">Donald Informatique Business Services</p>
+      <h2 id="dibs-promo-title">Le numérique, à votre rythme.</h2>
+      <p class="dibs-promo-description">
+        Sites web, applications, identité visuelle, supports de communication,
+        maintenance et formation : DIBS accompagne vos projets de l’idée à la réalisation.
+      </p>
+      <div class="dibs-promo-tags" aria-label="Nos services">
+        <span>Web & applications</span>
+        <span>Design visuel</span>
+        <span>Assistance informatique</span>
+      </div>
+      <div class="dibs-promo-details">
+        <a [href]="contactWhatsappLink()" target="_blank" rel="noopener noreferrer">
+          <span>WhatsApp</span><strong>+226 64 56 15 15</strong>
+        </a>
+        <a href="tel:+22662146464">
+          <span>Téléphone</span><strong>+226 62 14 64 64</strong>
+        </a>
+        <p><span>Nous trouver</span><strong>BILBALGO, non loin du lycée Marien N’Guabi</strong></p>
+      </div>
+      <a class="button dibs-promo-button" [href]="contactWhatsappLink()" target="_blank" rel="noopener noreferrer">
+        Parlons de votre projet
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="dibs-profile" aria-labelledby="dibs-profile-title">
+  <div class="page-shell dibs-profile-layout">
+    <div class="dibs-profile-copy">
+      <p class="eyebrow">Donald Informatique Business Services</p>
+      <h2 id="dibs-profile-title">Vos projets numériques, accompagnés de près.</h2>
+      <p class="dibs-profile-description">
+        De la création de sites web et d’identités visuelles à la maintenance et à la formation,
+        DIBS donne vie à vos idées avec des solutions adaptées à votre activité.
+      </p>
+      <ul class="dibs-profile-services">
+        <li>Sites web et applications</li>
+        <li>Design et supports de communication</li>
+        <li>Maintenance et formation informatique</li>
+      </ul>
+      <div class="dibs-profile-contacts">
+        <a [href]="contactWhatsappLink()" target="_blank" rel="noopener noreferrer">
+          <span>WhatsApp</span><strong>+226 64 56 15 15</strong>
+        </a>
+        <a href="tel:+22662146464">
+          <span>Téléphone</span><strong>+226 62 14 64 64</strong>
+        </a>
+        <p><span>Nous trouver</span><strong>BILBALGO, non loin du lycée Marien N’Guabi</strong></p>
+      </div>
+      <a class="button dibs-profile-cta" [href]="contactWhatsappLink()" target="_blank" rel="noopener noreferrer">
+        Parlons de votre projet
+      </a>
+    </div>
+
+    <div class="dibs-profile-visual">
+      <img
+        class="business-card-image"
+        src="/images/carte%20de%20visite.jpg"
+        alt="Carte de visite DIBS"
+        loading="lazy"
+      />
+      <div class="business-card-label">
+        <span>Votre partenaire informatique</span>
+        <strong>DIBS · BILBALGO</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="closing-cta">
+  <div class="page-shell cta-inner">
+    <div><p class="eyebrow">La prochaine étape commence ici</p><h2>Parlons de ce que vous<br />avez en tête.</h2></div>
+    <a class="button" routerLink="/contact">Décrire mon projet</a>
+    <span class="cta-decoration">DIBS</span>
+  </div>
+</section>
+</div>

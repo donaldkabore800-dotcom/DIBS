@@ -1,0 +1,33 @@
+
+# Environment variables - secrets
+**/.env
+**/.env.*
+!**/.env.example
+
+# Node.js dependencies
+**/node_modules/
+
+# Angular and build outputs
+**/dist/
+**/build/
+**/coverage/
+**/.angular/cache/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-error.log*
+
+# Temporary files
+**/tmp/
+**/out-tsc/
+
+# IDEs
+.idea/
+.vscode/
+.history/
+
+# System files
+.DS_Store
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,592 @@
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+
+  &:hover {
+    color: var(--orange-dark);
+  }
+}
+
+.intro-strip {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+}
+
+.intro-inner {
+  min-height: 126px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+
+  > p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.65;
+
+    strong {
+      color: var(--ink);
+      font-size: 14px;
+    }
+  }
+}
+
+.intro-stat {
+  display: grid;
+  gap: 7px;
+
+  strong {
+    color: var(--orange-dark);
+    font-family: var(--display);
+    font-size: 20px;
+  }
+
+  span {
+    color: #717983;
+    font-size: 11px;
+  }
+}
+
+.section-block {
+  padding: 100px 0;
+}
+
+.section-block {
+  background: #fff;
+}
+
+.heading-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  max-width: none;
+  text-align: left;
+}
+
+.heading-row .eyebrow,
+.heading-row h2 {
+  text-align: left;
+}
+
+.heading-row .text-link {
+  margin-bottom: 8px;
+}
+
+.dibs-promo {
+  padding: 72px 0 82px;
+  background: #fff;
+}
+
+.dibs-promo-layout {
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  align-items: center;
+  gap: 58px;
+  padding: 26px;
+  border: 1px solid #eee8e2;
+  border-radius: 24px;
+  background: #fbf8f5;
+}
+
+.dibs-promo-visual {
+  overflow: hidden;
+  min-height: 430px;
+  position: relative;
+  border-radius: 20px;
+  background: #e8edf5;
+  box-shadow: 0 18px 42px rgb(23 37 59 / 12%);
+
+  img {
+    width: 100%;
+    height: 100%;
+    min-height: 430px;
+    position: absolute;
+    object-fit: cover;
+    transition: transform .5s ease;
+  }
+
+  &:hover img {
+    transform: scale(1.035);
+  }
+}
+
+.dibs-promo-made-for,
+.dibs-promo-location {
+  position: absolute;
+  z-index: 1;
+  border: 1px solid rgb(255 255 255 / 70%);
+  box-shadow: 0 8px 22px rgb(12 27 51 / 15%);
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.dibs-promo-made-for {
+  top: 17px;
+  left: 17px;
+  padding: 9px 13px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--navy);
+}
+
+.dibs-promo-location {
+  bottom: 17px;
+  left: 17px;
+  padding: 11px 15px;
+  border-radius: 999px;
+  background: var(--navy);
+  color: #fff;
+}
+
+.dibs-promo-copy {
+  padding: 18px 24px 18px 0;
+
+  .eyebrow {
+    margin-bottom: 16px;
+  }
+
+  h2 {
+    margin: 0;
+    color: #1d2735;
+    font-family: var(--display);
+    font-size: clamp(34px, 4vw, 52px);
+    line-height: 1.08;
+    letter-spacing: -.055em;
+  }
+}
+
+.dibs-promo-description {
+  margin: 18px 0 0;
+  color: #5f6b79;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.dibs-promo-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0;
+
+  span {
+    padding: 8px 11px;
+    border: 1px solid #e6d9ce;
+    border-radius: 999px;
+    background: #fff;
+    color: #5f5148;
+    font-size: 10px;
+    font-weight: 700;
+  }
+}
+
+.dibs-promo-details {
+  display: grid;
+  gap: 0;
+  margin-bottom: 22px;
+  border-top: 1px solid #e8e0d9;
+
+  a,
+  p {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    padding: 9px 0;
+    border-bottom: 1px solid #e8e0d9;
+    text-decoration: none;
+  }
+
+  span {
+    flex: 0 0 auto;
+    color: #7a7f86;
+    font-size: 10px;
+  }
+
+  strong {
+    color: #283445;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: right;
+  }
+
+  a:hover strong {
+    color: var(--orange-dark);
+  }
+}
+
+.dibs-promo-button {
+  min-height: 48px;
+}
+
+.dibs-profile {
+  padding: 18px 0 78px;
+  background: #fff;
+}
+
+.dibs-profile-layout {
+  display: grid;
+  grid-template-columns: 1fr .95fr;
+  align-items: center;
+  gap: 48px;
+  padding: 42px;
+  border: 1px solid #e7ebf1;
+  border-radius: 24px;
+  background: #f5f8fc;
+}
+
+.dibs-profile-copy {
+  .eyebrow {
+    margin-bottom: 12px;
+  }
+
+  h2 {
+    margin: 0;
+    color: var(--navy);
+    font-family: var(--display);
+    font-size: clamp(30px, 3.6vw, 42px);
+    line-height: 1.14;
+    letter-spacing: -.045em;
+  }
+}
+
+.dibs-profile-description {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.dibs-profile-services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 7px 10px;
+    border: 1px solid #dfe6ef;
+    border-radius: 999px;
+    background: #fff;
+    color: #43536a;
+    font-size: 10px;
+    font-weight: 650;
+  }
+}
+
+.dibs-profile-contacts {
+  display: grid;
+  margin-bottom: 20px;
+  border-top: 1px solid #e1e7ef;
+
+  a,
+  p {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    padding: 10px 0;
+    border-bottom: 1px solid #e1e7ef;
+    text-decoration: none;
+  }
+
+  span {
+    flex: 0 0 auto;
+    color: #718096;
+    font-size: 10px;
+  }
+
+  strong {
+    color: var(--ink);
+    font-size: 11px;
+    font-weight: 700;
+    text-align: right;
+  }
+
+  a:hover strong {
+    color: var(--orange-dark);
+  }
+}
+
+.dibs-profile-cta {
+  min-height: 44px;
+}
+
+.dibs-profile-visual {
+  min-height: 350px;
+  display: grid;
+  place-items: center;
+  position: relative;
+
+  &::before {
+    position: absolute;
+    inset: 18px 18px 10px 10px;
+    border: 1px solid #c8d8ee;
+    border-radius: 22px;
+    background: #e7f0fc;
+    content: '';
+    transform: rotate(4deg);
+  }
+}
+
+.business-card-image {
+  width: min(100%, 520px);
+  height: 330px;
+  position: relative;
+  z-index: 1;
+  border: 7px solid #fff;
+  border-radius: 18px;
+  object-fit: cover;
+  box-shadow: 0 22px 45px rgb(23 37 59 / 17%);
+  transform: rotate(-2deg);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.dibs-profile-visual:hover .business-card-image {
+  transform: rotate(0) scale(1.015);
+  box-shadow: 0 26px 52px rgb(23 37 59 / 21%);
+}
+
+.business-card-label {
+  display: grid;
+  gap: 3px;
+  position: absolute;
+  right: 0;
+  bottom: 10px;
+  z-index: 2;
+  padding: 12px 16px;
+  border: 1px solid #e3e8ef;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 10px 26px rgb(23 37 59 / 12%);
+
+  span {
+    color: #718096;
+    font-size: 9px;
+  }
+
+  strong {
+    color: var(--navy);
+    font-family: var(--display);
+    font-size: 12px;
+  }
+}
+
+.closing-cta {
+  overflow: hidden;
+  padding: 76px 0;
+  border-top: 1px solid #e8eaed;
+  border-bottom: 1px solid #e8eaed;
+  background: #164a98;
+  color: #fff;
+}
+
+.cta-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+
+  .eyebrow {
+    color: #bfdbfe;
+  }
+
+  h2 {
+    margin: 0;
+    color: #fff;
+    font-family: var(--display);
+    font-size: clamp(32px, 4vw, 46px);
+    line-height: 1.13;
+    letter-spacing: -.05em;
+  }
+
+  .button {
+    z-index: 1;
+    background: #fff;
+    color: #164a98;
+    box-shadow: none;
+
+    &:hover {
+      background: #e8f0ff;
+      color: #123c68;
+      box-shadow: 0 8px 20px rgb(3 20 48 / 18%);
+    }
+  }
+}
+
+.cta-decoration {
+  position: absolute;
+  right: 7%;
+  bottom: -86px;
+  color: rgb(255 255 255 / 5%);
+  font-family: var(--display);
+  font-size: 170px;
+  font-weight: 800;
+  letter-spacing: -.08em;
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .intro-inner {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    padding: 25px 0;
+  }
+
+  .intro-inner > p {
+    width: 100%;
+  }
+
+  .intro-stat {
+    min-width: 28%;
+  }
+
+  .dibs-promo-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 22px;
+  }
+
+  .dibs-promo-visual,
+  .dibs-promo-visual img {
+    min-height: 360px;
+  }
+
+  .dibs-promo-copy {
+    padding: 0 12px 12px;
+  }
+
+  .dibs-profile-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 34px;
+  }
+
+  .dibs-profile-visual {
+    min-height: 330px;
+  }
+
+  .business-card-image {
+    width: min(100%, 620px);
+  }
+}
+
+@media (max-width: 680px) {
+  .intro-inner {
+    gap: 20px 14px;
+  }
+
+  .intro-stat {
+    min-width: calc(50% - 10px);
+  }
+
+  .section-block {
+    padding: 72px 0;
+  }
+
+  .dibs-promo {
+    padding: 54px 0;
+  }
+
+  .dibs-profile {
+    padding: 10px 0 58px;
+  }
+
+  .dibs-promo-layout {
+    gap: 24px;
+    padding: 14px;
+    border-radius: 18px;
+  }
+
+  .dibs-promo-visual,
+  .dibs-promo-visual img {
+    min-height: 270px;
+  }
+
+  .dibs-promo-copy {
+    padding: 0 6px 8px;
+
+    h2 {
+      font-size: clamp(32px, 9vw, 42px);
+    }
+  }
+
+  .dibs-promo-details {
+    a,
+    p {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .dibs-profile-layout {
+      gap: 20px;
+      padding: 24px 18px;
+      border-radius: 18px;
+    }
+
+    .dibs-profile-visual {
+      min-height: 250px;
+    }
+
+    .business-card-image {
+      height: 230px;
+      border-width: 5px;
+    }
+
+    .business-card-label {
+      right: -2px;
+      bottom: 0;
+    }
+
+    .dibs-profile-contacts {
+      a,
+      p {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      strong {
+        text-align: left;
+      }
+    }
+
+    strong {
+      text-align: left;
+    }
+  }
+
+  .heading-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .cta-inner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-card,
+  .service-card:hover {
+    transform: none;
+    transition: none;
+  }
+
+  .dibs-promo-visual img {
+    transition: none;
+  }
+}

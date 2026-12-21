@@ -1,0 +1,182 @@
+<section class="admin-page page-shell">
+  <div class="admin-heading">
+    <div><p class="eyebrow">Console DIBS</p><h1>Administration</h1><p>Gérez les demandes, les messages et le contenu du site.</p></div>
+    <span class="admin-badge">ADMIN</span>
+  </div>
+
+  <nav class="admin-tabs" aria-label="Sections d’administration">
+    @for (tab of tabs; track tab.id) {
+      <button type="button" [class.active]="activeTab === tab.id" (click)="selectTab(tab.id)">{{ tab.label }}</button>
+    }
+  </nav>
+
+  @if (error) { <p class="error-message" role="alert">{{ error }}</p> }
+  @if (success) { <p class="status-message" role="status">{{ success }}</p> }
+  @if (detailLoading) { <section class="detail-panel" role="status">Chargement du détail…</section> }
+  @if (detail; as selectedDetail) {
+    <section class="detail-panel" role="region"
+      [attr.aria-label]="selectedDetail.kind === 'demande' ? 'Détail de la demande' : 'Détail du message'">
+      <div class="detail-heading">
+        <h2>{{ selectedDetail.kind === 'demande' ? 'Détail de la demande' : 'Détail du message' }}</h2>
+        <button type="button" class="plain-button" (click)="closeDetail()" aria-label="Fermer le détail">Fermer</button>
+      </div>
+      @if (selectedDetail.kind === 'demande') {
+        <div class="detail-grid">
+          <div><small>Client</small><strong>{{ selectedDetail.data.client_prenom }} {{ selectedDetail.data.client_nom }}</strong></div>
+          <div><small>Courriel</small><a [href]="'mailto:' + selectedDetail.data.client_email">{{ selectedDetail.data.client_email }}</a></div>
+          <div><small>Téléphone</small><span>{{ selectedDetail.data.client_telephone || 'Non renseigné' }}</span></div>
+          <div><small>Service et formule</small><span>{{ selectedDetail.data.service }} — {{ selectedDetail.data.tarif }}</span></div>
+          <div><small>Créée le</small><span>{{ selectedDetail.data.date_creation | date:'d MMM y, HH:mm':'':'fr-FR' }}</span></div>
+          <div><small>Montant appliqué</small><span>{{ selectedDetail.data.prix_applique }} {{ selectedDetail.data.devise }}</span></div>
+          <div><small>Statut</small><span>{{ selectedDetail.data.statut }}</span></div>
+          <div class="detail-description"><small>Description du projet</small><p>{{ selectedDetail.data.description }}</p></div>
+        </div>
+      } @else {
+        <div class="detail-grid">
+          <div><small>Expéditeur</small><strong>{{ selectedDetail.data.nom_expediteur }}</strong></div>
+          <div><small>Courriel</small><a [href]="'mailto:' + selectedDetail.data.email">{{ selectedDetail.data.email }}</a></div>
+          <div><small>Téléphone</small><span>{{ selectedDetail.data.telephone || 'Non renseigné' }}</span></div>
+          <div><small>Reçu le</small><span>{{ selectedDetail.data.date_envoi | date:'d MMM y, HH:mm':'':'fr-FR' }}</span></div>
+          <div><small>Statut</small><span>{{ selectedDetail.data.statut }}</span></div>
+          <div class="detail-description"><small>Message</small><p>{{ selectedDetail.data.contenu || 'Aucun contenu.' }}</p></div>
+        </div>
+      }
+    </section>
+  }
+  @if (loading) {
+    <div class="loading-state">Chargement…</div>
+  } @else {
+    @switch (activeTab) {
+      @case ('demandes') {
+        <section class="admin-panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">Suivi des projets</p><h2>Demandes clients <span class="count">{{ demandes.length }}</span></h2></div>
+            <label class="filter-control">Filtrer par statut
+              <select class="table-select" [(ngModel)]="demandeStatusFilter" (ngModelChange)="filterDemandes()">
+                <option value="">Tous les statuts</option>
+                @for (status of demandeStatuses; track status) { <option [value]="status">{{ status }}</option> }
+              </select>
+            </label>
+          </div>
+          @if (demandes.length) {
+            <div class="table-wrap"><table>
+              <thead><tr><th>Client</th><th>Service & tarif</th><th>Description</th><th>Date</th><th>Montant</th><th>Statut</th><th>Détail</th></tr></thead>
+              <tbody>@for (demande of demandes; track demande.id_demande) {
+                <tr>
+                  <td><strong>{{ demande.client_prenom }} {{ demande.client_nom }}</strong><small>{{ demande.client_email }}</small></td>
+                  <td>{{ demande.service }}<small>{{ demande.tarif }}</small></td>
+                  <td class="description-cell">{{ demande.description }}</td>
+                  <td>{{ demande.date_creation | date:'d MMM y':'':'fr-FR' }}</td>
+                  <td>{{ demande.prix_applique }} {{ demande.devise }}</td>
+                  <td><select class="table-select" [value]="demande.statut" (change)="changeDemandeStatus(demande, $event)">
+                    @for (status of demandeStatuses; track status) { <option [value]="status">{{ status }}</option> }
+                  </select></td>
+                  <td><button type="button" class="plain-button" (click)="showDemandeDetails(demande)">Voir</button></td>
+                </tr>
+              }</tbody>
+            </table></div>
+          } @else { <div class="empty-state">Aucune demande à traiter.</div> }
+        </section>
+      }
+      @case ('messages') {
+        <section class="admin-panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">Boîte de réception</p><h2>Messages de contact <span class="count">{{ messages.length }}</span></h2></div>
+            <label class="filter-control">Filtrer par statut
+              <select class="table-select" [(ngModel)]="messageStatusFilter" (ngModelChange)="filterMessages()">
+                <option value="">Tous les statuts</option>
+                @for (status of messageStatuses; track status) { <option [value]="status">{{ status }}</option> }
+              </select>
+            </label>
+          </div>
+          @if (messages.length) {
+            <div class="message-list">@for (message of messages; track message.id_message) {
+              <article class="message-item">
+                <div class="message-heading"><div><h3>{{ message.sujet }}</h3><span>{{ message.nom_expediteur }} · <a [href]="'mailto:' + message.email">{{ message.email }}</a></span></div>
+                  <div class="message-actions">
+                    <select class="table-select" [value]="message.statut" (change)="changeMessageStatus(message, $event)">
+                      @for (status of messageStatuses; track status) { <option [value]="status">{{ status }}</option> }
+                    </select>
+                    <button type="button" class="plain-button" (click)="showMessageDetails(message)">Détails</button>
+                  </div>
+                </div>
+                <p>{{ message.contenu || 'Aucun contenu.' }}</p>
+                <small>{{ message.date_envoi | date:'d MMM y, HH:mm':'':'fr-FR' }}</small>
+              </article>
+            }</div>
+          } @else { <div class="empty-state">Aucun message reçu.</div> }
+        </section>
+      }
+      @case ('catalogue') {
+        <section class="admin-panel">
+          <div class="panel-heading catalogue-panel-heading">
+            <div><p class="eyebrow">Contenu du site</p><h2>Gestion du catalogue</h2></div>
+            <button type="button" class="button button-small" (click)="startCreate()">+ Ajouter</button>
+          </div>
+          <div class="catalogue-tabs">
+            @for (item of resources; track item.id) {
+              <button type="button" [class.active]="resource === item.id" (click)="selectResource(item.id)">{{ item.label }}</button>
+            }
+          </div>
+          @if (editingId !== null || formData['nom'] !== undefined || formData['titre'] !== undefined || formData['libelle'] !== undefined) {
+            <form class="catalogue-form" #catalogueForm="ngForm" (ngSubmit)="saveCatalogue(catalogueForm)" novalidate>
+              <div class="form-heading"><h3>{{ editingId === null ? 'Nouvel élément' : 'Modifier : ' + (formData['nom'] || formData['titre'] || formData['libelle']) }}</h3><button type="button" class="plain-button" (click)="cancelEdit()">Fermer</button></div>
+              <div class="dynamic-fields">
+                @for (field of resourceFields[resource]; track field.key) {
+                  @if (field.type === 'textarea') {
+                    <label class="wide-field">{{ field.label }}<textarea [name]="field.key" [(ngModel)]="formData[field.key]" [required]="field.required || false" rows="3"></textarea></label>
+                  } @else if (field.type === 'checkbox') {
+                    <label class="checkbox-field"><input type="checkbox" [name]="field.key" [(ngModel)]="formData[field.key]" />{{ field.label }}</label>
+                  } @else {
+                    <label>{{ field.label }}<input [type]="field.type" [name]="field.key" [(ngModel)]="formData[field.key]" [required]="field.required || false" /></label>
+                  }
+                }
+              </div>
+              <div class="form-actions"><button type="button" class="button button-secondary button-small" (click)="cancelEdit()">Annuler</button><button type="submit" class="button button-small" [disabled]="saving">{{ saving ? 'Enregistrement…' : 'Enregistrer' }}</button></div>
+            </form>
+          }
+          @if (catalogueRows.length) {
+            <div class="catalogue-items">@for (row of catalogueRows; track rowId(row)) {
+              <article class="catalogue-item">
+                <div><h3>{{ itemName(row) }}</h3><small>#{{ rowId(row) }} <span class="item-state" [class.is-archived]="isArchived(row)">{{ isArchived(row) ? 'Archivé' : 'Actif' }}</span></small></div>
+                <div class="row-actions"><button type="button" class="plain-button" (click)="startEdit(row)">Modifier</button><button type="button" class="plain-button" (click)="toggleArchived(row)">{{ isArchived(row) ? 'Restaurer' : 'Archiver' }}</button></div>
+              </article>
+            }</div>
+          } @else { <div class="empty-state">Aucun élément dans cette rubrique.</div> }
+          <div class="pagination">
+            <button type="button" class="button button-secondary button-small" [disabled]="cataloguePage <= 1" (click)="loadCataloguePage(cataloguePage - 1)">Précédent</button>
+            <span>Page {{ cataloguePage }}</span>
+            <button type="button" class="button button-secondary button-small" [disabled]="!catalogueHasMore" (click)="loadCataloguePage(cataloguePage + 1)">Suivant</button>
+          </div>
+        </section>
+      }
+      @case ('historique') {
+        <section class="admin-panel">
+          <div class="panel-heading"><div><p class="eyebrow">Traçabilité</p><h2>Historique des actions</h2></div></div>
+          <form class="history-filters" (ngSubmit)="filterHistory()">
+            <label>Entité <input type="text" name="historyEntity" [(ngModel)]="historyEntityFilter" maxlength="100" placeholder="Ex. demande, service" /></label>
+            <label>Action
+              <select name="historyAction" [(ngModel)]="historyActionFilter">
+                <option value="">Toutes les actions</option>
+                <option value="CREATION">Création</option>
+                <option value="MODIFICATION">Modification</option>
+                <option value="ARCHIVAGE">Archivage</option>
+                <option value="RESTAURATION">Restauration</option>
+              </select>
+            </label>
+            <button type="submit" class="button button-secondary button-small">Filtrer</button>
+          </form>
+          @if (history.length) {
+            <div class="table-wrap"><table>
+              <thead><tr><th>Date</th><th>Administrateur</th><th>Action</th><th>Élément</th><th>Anciennes valeurs</th><th>Nouvelles valeurs</th></tr></thead>
+              <tbody>@for (entry of history; track entry.id_historique) {
+                <tr><td>{{ entry.date_action | date:'d MMM y, HH:mm':'':'fr-FR' }}</td><td>{{ entry.admin_nom }}</td><td>{{ entry.action }}</td><td>{{ entry.entite }} #{{ entry.id_enregistrement }}</td><td class="json-cell">{{ historyValues(entry.anciennes_valeurs) }}</td><td class="json-cell">{{ historyValues(entry.nouvelles_valeurs) }}</td></tr>
+              }</tbody>
+            </table></div>
+            <div class="pagination"><button type="button" class="button button-secondary button-small" [disabled]="historyPage <= 1" (click)="loadHistoryPage(historyPage - 1)">Précédent</button><span>Page {{ historyPage }}</span><button type="button" class="button button-secondary button-small" [disabled]="!historyHasMore" (click)="loadHistoryPage(historyPage + 1)">Suivant</button></div>
+          } @else { <div class="empty-state">Aucune action enregistrée.</div> }
+        </section>
+      }
+    }
+  }
+</section>

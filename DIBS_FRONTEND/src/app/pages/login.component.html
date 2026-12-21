@@ -1,0 +1,28 @@
+<section class="auth-page">
+  <img class="tech-background-image auth-tech-image" src="/images/maintenance%20informatique.jpg" alt="" aria-hidden="true" />
+  <div class="auth-card">
+    <img class="auth-logo" src="/images/Logo-transparent.png" alt="Donald Informatique Business Services" />
+    <p class="eyebrow">{{ isAdmin ? 'Espace sécurisé' : 'Bienvenue chez DIBS' }}</p>
+    <h1>{{ isAdmin ? 'Connexion administration' : 'Heureux de vous revoir.' }}</h1>
+    <p class="auth-lead">{{ isAdmin ? 'Connectez-vous avec votre compte administrateur.' : 'Connectez-vous pour suivre vos projets et demandes.' }}</p>
+    @if (!isAdmin) {
+      <app-google-sign-in [clientId]="googleClientId" (credential)="signInWithGoogle($event)" />
+      <div class="auth-divider"><span>ou avec votre adresse email</span></div>
+    }
+    <form #loginForm="ngForm" (ngSubmit)="submit(loginForm)" novalidate>
+      <label>Adresse email
+        <input type="email" name="email" ngModel required email autocomplete="username" />
+      </label>
+      <label>Mot de passe
+        <input type="password" name="mot_de_passe" ngModel required autocomplete="current-password" />
+      </label>
+      @if (error) { <p class="error-message" role="alert">{{ error }}</p> }
+      <button class="button" type="submit" [disabled]="submitting">{{ submitting ? 'Connexion…' : 'Se connecter' }}</button>
+    </form>
+    @if (!isAdmin) {
+      <p class="auth-switch">Pas encore de compte ? <a routerLink="/inscription" [queryParams]="queryParams">Créer mon compte</a></p>
+    } @else {
+      <p class="auth-switch"><a routerLink="/connexion">Retour à la connexion client</a></p>
+    }
+  </div>
+</section>

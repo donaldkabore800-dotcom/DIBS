@@ -1,0 +1,15 @@
+INSERT INTO service (nom, description) VALUES
+  ('Conception et développement de sites web',
+   'Exemple de démonstration : site vitrine ou boutique en ligne adapté à votre activité.'),
+  ('Développement d''applications web',
+   'Exemple de démonstration : application web conçue autour des besoins de votre projet.'),
+  ('Création de logos et identités visuelles',
+   'Exemple de démonstration : identité visuelle cohérente pour présenter votre activité.'),
+  ('Affiches et flyers publicitaires',
+   'Exemple de démonstration : supports visuels pour faire connaître vos offres.'),
+  ('Cartes de visite et supports de communication',
+   'Exemple de démonstration : supports imprimés pour communiquer vos coordonnées.'),
+  ('Maintenance informatique',
+   'Exemple de démonstration : assistance et maintenance pour vos équipements informatiques.'),
+  ('Formation informatique',
+   'Exemple de démonstration : accompagnement pour développer vos compétences numériques.');

@@ -1,0 +1,56 @@
+<section class="dashboard page-shell">
+  <div class="dashboard-heading">
+    <div><p class="eyebrow">Espace client</p><h1>Bonjour{{ auth.user?.prenom ? ', ' + auth.user?.prenom : '' }}.</h1><p>Retrouvez vos demandes et faites avancer vos projets.</p></div>
+    <div class="dashboard-avatar">{{ (auth.user?.prenom || auth.user?.nom || 'D').slice(0, 1).toUpperCase() }}</div>
+  </div>
+
+  <div class="dashboard-grid">
+    <section class="dashboard-card request-card">
+      <p class="eyebrow">Nouvelle demande</p>
+      <h2>Parlons de votre projet.</h2>
+      <div class="request-fields">
+        <label>Service
+          <select class="form-control" [(ngModel)]="selectedServiceId" (ngModelChange)="serviceChanged()">
+            <option [ngValue]="null">Choisir un service</option>
+            @for (service of services; track service.id_service) {
+              <option [ngValue]="service.id_service">{{ service.nom }}</option>
+            }
+          </select>
+        </label>
+        <label>Tarif
+          <select class="form-control" [(ngModel)]="selectedTariffId" [disabled]="!selectedService">
+            <option [ngValue]="null">Choisir une formule</option>
+            @for (tariff of selectedService?.tarifs || []; track tariff.id_tarif) {
+              <option [ngValue]="tariff.id_tarif">{{ tariff.libelle }} — {{ tariff.prix | currency:tariff.devise:'symbol':'1.0-2':'fr-FR' }}</option>
+            }
+          </select>
+        </label>
+        <label>Description du projet
+          <textarea class="form-control" [(ngModel)]="description" rows="5" maxlength="10000" placeholder="Décrivez votre besoin, vos objectifs et les détails utiles…"></textarea>
+        </label>
+      </div>
+      @if (error) { <p class="error-message" role="alert">{{ error }}</p> }
+      @if (success) { <p class="status-message" role="status">{{ success }}</p> }
+      <button class="button" type="button" (click)="submitRequest()" [disabled]="submitting">{{ submitting ? 'Envoi…' : 'Envoyer ma demande' }}</button>
+    </section>
+
+    <section class="dashboard-card requests-card">
+      <div class="list-heading"><div><p class="eyebrow">Suivi</p><h2>Mes demandes</h2></div><span class="count">{{ demandes.length }}</span></div>
+      @if (loading) {
+        <div class="loading-state">Chargement…</div>
+      } @else if (demandes.length) {
+        <div class="request-list">
+          @for (demande of demandes; track demande.id_demande) {
+            <article class="request-item">
+              <div class="request-main"><div><h3>{{ demande.service }}</h3><span>{{ demande.tarif }}</span></div><span class="status-pill">{{ demande.statut }}</span></div>
+              <p>{{ demande.description }}</p>
+              <div class="request-meta"><span>{{ demande.date_creation | date:'d MMM y':'':'fr-FR' }}</span><strong>{{ demande.prix_applique | currency:demande.devise:'symbol':'1.0-2':'fr-FR' }}</strong></div>
+            </article>
+          }
+        </div>
+      } @else {
+        <div class="empty-state">Vos demandes apparaîtront ici après leur envoi.</div>
+      }
+    </section>
+  </div>
+</section>

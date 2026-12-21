@@ -1,0 +1,127 @@
+<section class="page-intro">
+  <img class="tech-background-image page-intro-image" src="/images/maintenance%20informatique.jpg" alt="" aria-hidden="true" />
+  <div class="page-shell">
+    <p class="eyebrow">Nos expertises</p>
+    <h1>Des solutions utiles,<br /><em>imaginées pour vous.</em></h1>
+    <p>Choisissez un service pour démarrer votre projet avec une équipe qui vous accompagne à chaque étape.</p>
+  </div>
+</section>
+
+<section class="catalogue-section page-shell">
+  @if (loading) {
+    <div class="loading-state">Chargement du catalogue…</div>
+  } @else if (error) {
+    <p class="error-message">{{ error }}</p>
+  } @else {
+    <h2 class="section-title">Services & tarifs</h2>
+    <div class="service-search">
+      <label for="service-search-input">Rechercher un service</label>
+      <div class="service-search-control">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10.8" cy="10.8" r="6.8"></circle>
+          <path d="m16 16 4.5 4.5"></path>
+        </svg>
+        <input
+          id="service-search-input"
+          type="search"
+          autocomplete="off"
+          placeholder="Nom, description ou tarif…"
+          [value]="searchTerm"
+          (input)="searchTerm = $any($event.target).value"
+          aria-controls="service-results" />
+        @if (searchTerm) {
+          <button type="button" class="service-search-clear" (click)="searchTerm = ''" aria-label="Effacer la recherche">Effacer</button>
+        }
+      </div>
+      <p class="service-search-count" aria-live="polite">
+        {{ filteredServices.length }} service{{ filteredServices.length === 1 ? '' : 's' }} trouvé{{ filteredServices.length === 1 ? '' : 's' }}
+      </p>
+    </div>
+    <div class="catalogue-grid" id="service-results">
+      @for (service of filteredServices; track service.id_service; let index = $index) {
+        <article class="service-panel">
+          <div class="service-visual">
+            @if (imageFor(service); as serviceImage) {
+              <img class="service-image" [src]="serviceImage" [alt]="service.nom" loading="lazy" />
+            } @else {
+              <div class="service-image image-placeholder" aria-hidden="true">D.</div>
+            }
+            <span class="service-index">0{{ index + 1 }}</span>
+            <span class="service-visual-label">Expertise DIBS</span>
+          </div>
+          <div class="service-body">
+            <div class="service-title-row">
+              <h2>{{ service.nom }}</h2>
+            </div>
+            <p class="service-description">{{ service.description || 'Une prestation conçue selon les besoins de votre activité.' }}</p>
+            <div class="tariff-list">
+              @for (tariff of service.tarifs || []; track tariff.id_tarif) {
+                <div class="tariff">
+                  <div><strong>{{ tariff.libelle }}</strong><small>{{ tariff.description }}</small></div>
+                  <div class="tariff-action">
+                    <span>{{ tariff.prix | currency:tariff.devise:'symbol':'1.0-2':'fr-FR' }}</span>
+                    <button class="text-button" type="button" (click)="requestService(service.id_service, tariff.id_tarif)"
+                      [attr.aria-label]="'Choisir ' + tariff.libelle + ' pour ' + service.nom">Choisir</button>
+                  </div>
+                </div>
+              } @empty {
+                <p class="muted">Contactez-nous pour discuter de cette prestation.</p>
+              }
+            </div>
+            <div class="service-card-actions">
+              <a class="whatsapp-link" [href]="whatsappLink(service.nom)" target="_blank" rel="noopener noreferrer"
+                [attr.aria-label]="'Contacter DIBS sur WhatsApp pour le service ' + service.nom">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20.2 11.6a8.2 8.2 0 0 1-12.1 7.2L3.8 20l1.2-4.1a8.2 8.2 0 1 1 15.2-4.3Z" />
+                  <path d="M8.1 7.4c-.4 0-.8.5-.9.9-.3 1 .3 2.2 1.4 3.5 1.2 1.5 2.7 2.7 4.3 3.3 1 .4 1.7.3 2.2-.3l.7-.8-2.4-1.3-.9.9c-1.2-.5-2.2-1.4-2.8-2.5l.8-.9-1.3-2.4-.8-.4Z" />
+                </svg>
+                <span>WhatsApp</span>
+              </a>
+              @if (!service.tarifs?.length) {
+                <a class="button button-small" routerLink="/contact">Parler de ce service</a>
+              }
+            </div>
+          </div>
+        </article>
+      } @empty {
+        <div class="empty-state">
+          @if (hasServiceSearch) {
+            <p>Aucun service ne correspond à « {{ searchTerm.trim() }} ».</p>
+            <button type="button" class="text-button" (click)="searchTerm = ''">Effacer la recherche</button>
+          } @else {
+            <p>Aucun service n’est disponible pour le moment.</p>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="portfolio-heading">
+      <div><p class="eyebrow">Portfolio</p><h2>Quelques réalisations</h2></div>
+      @if (categories.length) {
+        <label class="filter-label">
+          <span>Catégorie</span>
+          <select [value]="selectedCategory ?? ''" (change)="filterRealisations($any($event.target).value ? +$any($event.target).value : null)">
+            <option value="">Toutes les catégories</option>
+            @for (category of categories; track category.id_categorie) {
+              <option [value]="category.id_categorie">{{ category.nom }}</option>
+            }
+          </select>
+        </label>
+      }
+    </div>
+    <div class="portfolio-grid">
+      @for (work of realisations; track work.id_realisation) {
+        <article class="portfolio-card">
+          @if (work.image) {
+            <img [src]="work.image" [alt]="work.titre" loading="lazy" />
+          } @else {
+            <div class="portfolio-placeholder"><span>{{ work.categorie || 'DIBS' }}</span></div>
+          }
+          <div><small>{{ work.categorie || 'Projet DIBS' }}</small><h3>{{ work.titre }}</h3><p>{{ work.description }}</p></div>
+        </article>
+      } @empty {
+        <div class="empty-state">Aucune réalisation dans cette catégorie pour le moment.</div>
+      }
+    </div>
+  }
+</section>

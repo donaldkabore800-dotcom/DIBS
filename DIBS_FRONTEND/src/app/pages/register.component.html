@@ -1,0 +1,35 @@
+<section class="auth-page">
+  <div class="auth-card register-card">
+    <img class="auth-logo" src="/images/Logo-transparent.png" alt="Donald Informatique Business Services" />
+    <p class="eyebrow">Démarrer un projet</p>
+    <h1>Créer votre espace.</h1>
+    <p class="auth-lead">Créez un compte pour déposer et suivre vos demandes de service.</p>
+    <app-google-sign-in [clientId]="googleClientId" (credential)="signInWithGoogle($event)" />
+    <div class="auth-divider"><span>ou avec votre adresse email</span></div>
+    <form #registerForm="ngForm" (ngSubmit)="submit(registerForm)" novalidate>
+      <div class="field-row">
+        <label>Prénom
+          <input name="prenom" ngModel required maxlength="100" autocomplete="given-name" />
+        </label>
+        <label>Nom
+          <input name="nom" ngModel required maxlength="100" autocomplete="family-name" />
+        </label>
+      </div>
+      <label>Adresse email
+        <input type="email" name="email" ngModel required maxlength="150" email autocomplete="email" />
+      </label>
+      <label>Téléphone <span class="optional">(facultatif)</span>
+        <input type="tel" name="telephone" ngModel maxlength="30" autocomplete="tel" />
+      </label>
+      <label>Mot de passe <span class="optional">(8 caractères minimum)</span>
+        <input type="password" name="mot_de_passe" ngModel required minlength="8" maxlength="72" autocomplete="new-password" />
+      </label>
+      <label>Confirmer le mot de passe
+        <input type="password" name="confirmation" ngModel required minlength="8" maxlength="72" autocomplete="new-password" />
+      </label>
+      @if (error) { <p class="error-message" role="alert">{{ error }}</p> }
+      <button class="button" type="submit" [disabled]="submitting">{{ submitting ? 'Création…' : 'Créer mon compte' }}</button>
+    </form>
+    <p class="auth-switch">Vous avez déjà un compte ? <a routerLink="/connexion" [queryParams]="queryParams">Se connecter</a></p>
+  </div>
+</section>

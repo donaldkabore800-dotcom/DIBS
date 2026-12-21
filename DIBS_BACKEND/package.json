@@ -1,0 +1,31 @@
+{
+  "name": "dibs_backend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "admin:create": "node scripts/createAdmin.js",
+    "admin:reset-password": "node scripts/resetAdminPassword.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0",
+    "google-auth-library": "^10.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.26.0"
+  },
+  "allowScripts": {
+    "bcrypt@6.0.0": true
+  }
+}
